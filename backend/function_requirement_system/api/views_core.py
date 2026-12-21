@@ -14,12 +14,12 @@ class IsSuperuserOrReadOnly(permissions.BasePermission):
         return request.user.is_authenticated and (request.user.is_superuser or request.user.role == 'MANAGEMENT')
 
 class DepartmentViewSet(viewsets.ModelViewSet):
-    queryset = Department.objects.all()
+    queryset = Department.objects.all().order_by('id')
     serializer_class = DepartmentSerializer
     permission_classes = [IsSuperuserOrReadOnly]
 
 class SeminarHallViewSet(viewsets.ModelViewSet):
-    queryset = SeminarHall.objects.all()
+    queryset = SeminarHall.objects.all().order_by('id')
     serializer_class = SeminarHallSerializer
     permission_classes = [IsSuperuserOrReadOnly]
 
@@ -31,7 +31,7 @@ class SeminarHallViewSet(viewsets.ModelViewSet):
         time_to_str = request.query_params.get('time_to')
         exclude_req_id = request.query_params.get('exclude_request_id')
 
-        halls = SeminarHall.objects.all()
+        halls = SeminarHall.objects.all().order_by('id')
         hall_data = []
 
         if not start_date_str or not time_from_str or not time_to_str:

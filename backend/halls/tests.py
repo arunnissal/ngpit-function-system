@@ -64,3 +64,44 @@ class HallManagementTests(TestCase):
             HTTP_AUTHORIZATION=f'Bearer {self.mgmt_tok}',
         )
         self.assertEqual(res_del.status_code, 204)
+
+    def test_sync_real_halls_catalog_and_dummy_cleanup(self):
+        from django.core.management import call_command
+        from departments.models import Department, Faculty
+        from halls.catalog import REAL_HALLS
+        from halls.models import SeminarHall
+        from requests.models import FunctionRequest
+        from datetime import time
+
+        self.assertEqual(len(REAL_HALLS), 40)
+        names = [h['hall_name'] for h in REAL_HALLS]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(h['capacity'] > 10 for h in REAL_HALLS))
+
+        dept = Department.objects.create(department_name='CSE', department_code='CSE')
+        fac = Faculty.objects.create(user=self.fac, department=dept, designation='AP')
+        dummy_unused = SeminarHall.objects.create(hall_name='Mini Hall 1', capacity=100, location='B Block')
+        dummy_used = SeminarHall.objects.create(hall_name='Main Auditorium', capacity=500, location='A Block')
+        req = FunctionRequest.objects.create(
+            faculty=fac,
+            department=dept,
+            function_name='Existing Event',
+            function_type='Seminar',
+            time_from=time(9, 0),
+            time_to=time(12, 0),
+            venue=dummy_used,
+            organizer_name='Org',
+        )
+
+        # Without --remap-legacy: unreferenced dummy deleted, referenced dummy preserved
+        call_command('sync_real_halls')
+        self.assertFalse(SeminarHall.objects.filter(id=dummy_unused.id).exists())
+        self.assertTrue(SeminarHall.objects.filter(id=dummy_used.id).exists())
+        self.assertEqual(SeminarHall.objects.count(), 41)
+
+        # With --remap-legacy: referenced dummy remapped onto real D205 - Seminar Hall and removed
+        call_command('sync_real_halls', remap_legacy=True)
+        req.refresh_from_db()
+        self.assertEqual(req.venue.hall_name, 'D205 - Seminar Hall')
+        self.assertFalse(SeminarHall.objects.filter(hall_name='Main Auditorium').exists())
+        self.assertEqual(SeminarHall.objects.count(), 40)

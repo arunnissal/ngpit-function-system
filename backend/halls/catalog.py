@@ -1,0 +1,252 @@
+"""Real seminar halls and computer/language labs (Stock Qty > 10) for Dr. NGPIT."""
+
+REAL_HALLS = [
+    # Seminar Halls (Capacity > 10)
+    {
+        'hall_name': 'East Seminar Hall',
+        'capacity': 196,
+        'location': 'A Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'West Seminar Hall',
+        'capacity': 224,
+        'location': 'A Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'D205 - Seminar Hall',
+        'capacity': 500,
+        'location': 'D Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'D305 - Seminar Hall',
+        'capacity': 500,
+        'location': 'D Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'D405 - Seminar Hall',
+        'capacity': 500,
+        'location': 'D Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'D217 - AV Hall',
+        'capacity': 200,
+        'location': 'D Block',
+        'facilities': 'AV Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'Avvai Arangam',
+        'capacity': 120,
+        'location': 'C Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'Kamindhan Hall',
+        'capacity': 380,
+        'location': 'D Block',
+        'facilities': 'Seminar Hall, Projector, Audio',
+    },
+    {
+        'hall_name': 'Conference Centre',
+        'capacity': 1000,
+        'location': 'B Block',
+        'facilities': 'Conference Hall, AC, Projector, Audio',
+    },
+    # Computer Labs & Language Labs (Stock Qty > 10)
+    {
+        'hall_name': 'AI&DS - Programming Lab 6',
+        'capacity': 69,
+        'location': 'D | 5F | 605',
+        'facilities': 'AI&DS-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'AI&DS - Programming Lab 9',
+        'capacity': 66,
+        'location': 'D | BF1 | 009',
+        'facilities': 'AI&DS-LAB, 66 Systems',
+    },
+    {
+        'hall_name': 'AI&DS - Cisco Lab',
+        'capacity': 60,
+        'location': 'C | 1F | 205',
+        'facilities': 'AI&DS-LAB, 60 Systems',
+    },
+    {
+        'hall_name': 'BME - Think Lab',
+        'capacity': 35,
+        'location': 'D | 2F | 301',
+        'facilities': 'BME-LAB, 35 Systems',
+    },
+    {
+        'hall_name': 'CSE - Programming Lab 2',
+        'capacity': 72,
+        'location': 'A | 1F | 212',
+        'facilities': 'CSE-LAB, 72 Systems',
+    },
+    {
+        'hall_name': 'CSE - Programming Lab 3',
+        'capacity': 69,
+        'location': 'A | 3F | 422',
+        'facilities': 'CSE-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'CSE - Programming Lab 4',
+        'capacity': 69,
+        'location': 'A | 3F | 416',
+        'facilities': 'CSE-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'CSE - PC Hardware Lab',
+        'capacity': 66,
+        'location': 'D | BF1 | 001',
+        'facilities': 'CSE-LAB, 66 Systems',
+    },
+    {
+        'hall_name': 'CSE - Programming Lab 10',
+        'capacity': 66,
+        'location': 'D | BF1 | 011',
+        'facilities': 'CSE-LAB, 66 Systems',
+    },
+    {
+        'hall_name': 'CSBS - Programming Lab 7',
+        'capacity': 69,
+        'location': 'D | 5F | 606',
+        'facilities': 'CSBS-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'CSE(CS) - Programming Lab 8',
+        'capacity': 66,
+        'location': 'D | BF1 | 007',
+        'facilities': 'CSE(CS)-LAB, 66 Systems',
+    },
+    {
+        'hall_name': 'CIVIL - CAD Lab',
+        'capacity': 31,
+        'location': 'E | 2F | 311',
+        'facilities': 'CIVIL-LAB, 31 Systems',
+    },
+    {
+        'hall_name': 'ECE - DSP Lab',
+        'capacity': 42,
+        'location': 'A | 3F | 413',
+        'facilities': 'ECE-LAB, 42 Systems',
+    },
+    {
+        'hall_name': 'ECE - IC Lab',
+        'capacity': 25,
+        'location': 'A | 2F | 305',
+        'facilities': 'ECE-LAB, 25 Systems',
+    },
+    {
+        'hall_name': 'ECE - Simulation Lab',
+        'capacity': 26,
+        'location': 'A | 2F | 302',
+        'facilities': 'ECE-LAB, 26 Systems',
+    },
+    {
+        'hall_name': 'ECE - Texas Lab',
+        'capacity': 70,
+        'location': 'C | 2F | 307',
+        'facilities': 'ECE-LAB, 70 Systems',
+    },
+    {
+        'hall_name': 'ECE - VLSI Lab',
+        'capacity': 36,
+        'location': 'A | 3F | 421',
+        'facilities': 'ECE-LAB, 36 Systems',
+    },
+    {
+        'hall_name': 'ECE - Project Lab',
+        'capacity': 20,
+        'location': 'A | 3F | 414',
+        'facilities': 'ECE-LAB, 20 Systems',
+    },
+    {
+        'hall_name': 'EEE - Power Electronics Lab',
+        'capacity': 14,
+        'location': 'A | 2F | 310',
+        'facilities': 'EEE-LAB, 14 Systems',
+    },
+    {
+        'hall_name': 'EEE - Renewable Energy Lab',
+        'capacity': 16,
+        'location': 'A | 3F | 410',
+        'facilities': 'EEE-LAB, 16 Systems',
+    },
+    {
+        'hall_name': 'EEE - Simulation Lab',
+        'capacity': 58,
+        'location': 'A | 2F | 314',
+        'facilities': 'EEE-LAB, 58 Systems',
+    },
+    {
+        'hall_name': 'IT - PGM Lab',
+        'capacity': 64,
+        'location': 'A | GF | 119',
+        'facilities': 'IT-LAB, 64 Systems',
+    },
+    {
+        'hall_name': 'IT - Programming Lab 1',
+        'capacity': 69,
+        'location': 'A | 1F | 215',
+        'facilities': 'IT-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'IT - Programming Lab 11',
+        'capacity': 69,
+        'location': 'D | BF1 | 012',
+        'facilities': 'IT-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'IT - Cyber Security Lab',
+        'capacity': 32,
+        'location': 'C | 1F | 201',
+        'facilities': 'IT-LAB, 32 Systems',
+    },
+    {
+        'hall_name': 'MECH - CAD Lab',
+        'capacity': 66,
+        'location': 'E | 1F | 209',
+        'facilities': 'MECH-LAB, 66 Systems',
+    },
+    {
+        'hall_name': 'MECH - CAM Lab',
+        'capacity': 15,
+        'location': 'E | GF | 101',
+        'facilities': 'MECH-LAB, 15 Systems',
+    },
+    {
+        'hall_name': 'MECH - Mechatronics Lab',
+        'capacity': 11,
+        'location': 'E | 1F | 211',
+        'facilities': 'MECH-LAB, 11 Systems',
+    },
+    {
+        'hall_name': 'MBA - NI Lab',
+        'capacity': 69,
+        'location': 'C | 1F | 202',
+        'facilities': 'MBA-LAB, 69 Systems',
+    },
+    {
+        'hall_name': 'S&H - Language Lab (Room 305)',
+        'capacity': 71,
+        'location': 'C | 2F | 305',
+        'facilities': 'S&H-LAB, 71 Systems',
+    },
+    {
+        'hall_name': 'S&H - Language Lab (Room 304)',
+        'capacity': 71,
+        'location': 'C | 2F | 304',
+        'facilities': 'S&H-LAB, 71 Systems',
+    },
+]
+
+LEGACY_DUMMY_HALL_REPLACEMENTS = {
+    'Main Auditorium': 'D205 - Seminar Hall',
+    'Mini Hall 1': 'Avvai Arangam',
+    'Conference Room': 'Conference Centre',
+}

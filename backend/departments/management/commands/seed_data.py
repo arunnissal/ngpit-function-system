@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from accounts.models import User
 from departments.models import Department, HOD, Faculty
+from halls.catalog import REAL_HALLS
 from halls.models import SeminarHall
 
 class Command(BaseCommand):
@@ -52,13 +53,8 @@ class Command(BaseCommand):
 
         # Data seeding will use get_or_create to avoid conflicts. Deletion is disabled to prevent loss of user data on server restart.
 
-        # Seminar Halls
-        halls = [
-            {'hall_name': 'Main Auditorium', 'capacity': 500, 'location': 'A Block', 'facilities': 'AC, Projector, Mic'},
-            {'hall_name': 'Mini Hall 1', 'capacity': 100, 'location': 'B Block', 'facilities': 'AC, Projector'},
-            {'hall_name': 'Conference Room', 'capacity': 50, 'location': 'Admin Block', 'facilities': 'AC, Projector, Mic'},
-        ]
-        for h in halls:
+        # Seminar Halls & Labs (Real Infrastructure > 10 Stock Qty)
+        for h in REAL_HALLS:
             SeminarHall.objects.get_or_create(hall_name=h['hall_name'], defaults=h)
 
         # Departments from the photo
