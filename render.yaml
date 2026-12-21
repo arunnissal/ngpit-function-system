@@ -17,6 +17,8 @@ services:
         value: "False"
       - key: DEBUG
         value: "False"
+      - key: SEED_ON_EMPTY_DB
+        value: "True"
       - key: SECRET_KEY
         generateValue: true
       - key: BREVO_API_KEY

@@ -15,19 +15,26 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    
-    if (!email.endsWith('@drngpit.ac.in')) {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail.endsWith('@drngpit.ac.in')) {
       setError('Mail id must end with @drngpit.ac.in');
       return;
     }
 
     setSubmitting(true);
     try {
-      await login(email, password);
+      await login(normalizedEmail, password);
       navigate('/dashboard');
     } catch (err) {
-      if (err.response?.status === 429) {
+      if (!err.response) {
+        setError('Unable to reach the server. Please verify the backend is running, VITE_API_URL is set, and CORS allows this site.');
+      } else if (err.response.status === 429) {
         setError('Too many login attempts. Please wait a minute and try again.');
+      } else if (err.response.status >= 500) {
+        setError('Server error while signing in. The backend may be starting up or misconfigured.');
+      } else if (err.response.status === 400 && !err.response?.data?.detail) {
+        setError('Request rejected by server (HTTP 400). Check backend ALLOWED_HOSTS configuration.');
       } else {
         setError(err.response?.data?.detail || 'Invalid Mail id or password.');
       }
