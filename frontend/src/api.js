@@ -1,10 +1,13 @@
 import axios from 'axios';
 
-let rawURL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1/';
+let rawURL = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1/').trim();
 
-// Ensure trailing slash
-if (rawURL && !rawURL.endsWith('/')) {
-  rawURL += '/';
+// Ensure trailing slash and /api/v1/ suffix if only the backend origin was provided
+if (rawURL) {
+  const withoutTrailing = rawURL.replace(/\/+$/, '');
+  rawURL = withoutTrailing.endsWith('/api/v1')
+    ? `${withoutTrailing}/`
+    : `${withoutTrailing}/api/v1/`;
 }
 
 // Auto-upgrade to HTTPS for production remote hosts if page is HTTPS

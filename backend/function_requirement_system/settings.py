@@ -12,10 +12,9 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import os
 import sys
+import warnings
 from pathlib import Path
 import dj_database_url
-from django.core.exceptions import ImproperlyConfigured
-from django.core.management.utils import get_random_secret_key
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -31,19 +30,24 @@ _is_cli_utility = len(sys.argv) > 1 and sys.argv[1] in (
     'test', 'collectstatic', 'makemigrations', 'migrate', 'sqlmigrate', 'check', 'showmigrations'
 )
 
-SECRET_KEY = os.environ.get('SECRET_KEY')
+SECRET_KEY = os.environ.get('SECRET_KEY', '').strip()
 if not SECRET_KEY:
-    if DEBUG:
+    if DEBUG or _is_cli_utility:
         SECRET_KEY = 'django-dev-only-insecure-fallback-key-never-use-in-prod'
-    elif _is_cli_utility:
-        SECRET_KEY = get_random_secret_key()
     else:
-        raise ImproperlyConfigured('SECRET_KEY environment variable is required when DEBUG is False.')
+        warnings.warn('SECRET_KEY environment variable is not set; using fallback key.', RuntimeWarning)
+        SECRET_KEY = 'django-fallback-key-set-SECRET_KEY-env-in-production'
 
-_raw_hosts = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1')
-ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(',') if h.strip()]
+_raw_hosts = os.environ.get('ALLOWED_HOSTS', '').strip()
+if _raw_hosts:
+    ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(',') if h.strip()]
+elif DEBUG:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '*']
+else:
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
+
 _render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
-if _render_host and _render_host not in ALLOWED_HOSTS:
+if _render_host and _render_host not in ALLOWED_HOSTS and '*' not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_render_host)
 
 
@@ -188,7 +192,11 @@ BREVO_SENDER_NAME = os.environ.get('BREVO_SENDER_NAME', 'Dr. NGPIT Function Syst
 # CORS Settings
 CORS_ALLOW_ALL_ORIGINS = os.environ.get('CORS_ALLOW_ALL_ORIGINS', 'False').lower() in ('true', '1', 'yes')
 _cors_origins = os.environ.get('CORS_ALLOWED_ORIGINS', '')
-CORS_ALLOWED_ORIGINS = [o.strip() for o in _cors_origins.split(',') if o.strip()]
+CORS_ALLOWED_ORIGINS = [o.strip().rstrip('/') for o in _cors_origins.split(',') if o.strip()]
+if os.environ.get('CORS_STRICT_ORIGINS', 'False').lower() not in ('true', '1', 'yes'):
+    CORS_ALLOWED_ORIGIN_REGEXES = [
+        r'^https://.*\.vercel\.app$',
+    ]
 if DEBUG and not CORS_ALLOWED_ORIGINS and not CORS_ALLOW_ALL_ORIGINS:
     CORS_ALLOWED_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173']
 
